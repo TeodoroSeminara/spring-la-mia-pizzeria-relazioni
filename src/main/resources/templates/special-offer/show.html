@@ -1,0 +1,35 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: headTags}"></th:block>
+    <title>Dettagli offerta</title>
+</head>
+<body>
+<th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+<div th:object="${offerDetail}" class="container my-4">
+
+    <div class="card  d-flex justify-content-center">
+        <div class="card-body">
+            <h2 class="card-title mb-3">[[*{title}]]</h2>
+            <h4>Inizio offerta:</h4>
+            <p class="text-muted mb-0">[[*{startOffer}]]</p>
+            <h4>Fine offerta:</h4>
+            <p class="text-muted mb-0">[[*{endOffer}]]</p>
+        </div>
+        <div class="d-flex justify-content-end align-items-center ">
+            <a th:href="@{/offer/{id}/edit(id=*{id})}"
+               class="btn btn btn-outline-success me-2 mb-2">
+                <i class="fa-solid fa-file-pen"></i>
+            </a>
+
+            <a th:href="@{/pizza/{id}(id=*{pizza.id})}" class="btn btn-outline-primary me-2 mb-2">Indietro</a>
+            <form th:action="@{/offer/{id}/delete(id=*{id})}" method="post" class="m-0">
+                <button type="submit" class="btn btn-danger me-2 mb-2">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

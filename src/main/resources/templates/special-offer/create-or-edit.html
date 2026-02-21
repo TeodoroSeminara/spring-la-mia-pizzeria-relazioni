@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: headTags}"></th:block>
+    <title>Aggiungi una nuova offerta</title>
+</head>
+<body>
+<th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div style="width: 100%; max-width: 600px;">
+        <form th:object="${specialOffer}" method="post"
+              th:action="${edit} ? @{/offer/{id}/edit(id=*{id})} : @{/offer/create}">
+            <div class="mb-3">
+                <label for="title" class="form-label">Nome offerta:</label>
+                <select class="form-select" id="title" th:field="*{title}" th:errorClass="is-invalid">
+                    <option value="Prendi 2 paghi 1">Prendi 2 paghi 1</option>
+                    <option value="Super Natale">Super Natale</option>
+                    <option value="Maxxxxi pizza">Maxxxxi pizza</option>
+                </select>
+                <input type="hidden" th:field="*{pizza}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}">
+                    <ul>
+                        <li th:each="error : ${#fields.errors('title')}" th:text="${error}"/>
+                    </ul>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="startOffer" class="form-label">Inizio offerta:</label>
+                <input type="date" class="form-control"
+                       id="startOffer" th:field="*{startOffer}" th:errorClass="is-invalid">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('startOffer')}">
+                    <ul>
+                        <li th:each="error : ${#fields.errors('startOffer')}" th:text="${error}"/>
+                    </ul>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="endOffer" class="form-label">Fine offerta:</label>
+                <input type="date" class="form-control" id="endOffer" th:field="*{endOffer}"
+                       th:errorClass="is-invalid">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('endOffer')}">
+                    <ul>
+                        <li th:each="error : ${#fields.errors('endOffer')}" th:text="${error}"/>
+                    </ul>
+                </div>
+            </div>
+            <input type="submit" class="btn btn-primary mt-3" value="Conferma">
+            <input type="reset" class="btn btn-warning mt-3" value="Resetta">
+            <a th:href="@{/pizza/{id}(id=*{pizza.id})}" class="btn btn-secondary mt-3">Indietro</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

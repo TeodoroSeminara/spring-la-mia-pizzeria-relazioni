@@ -1,0 +1,15 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: headTags}"></th:block>
+    <title>Pizzeria</title>
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="text-center">
+        <h1 class="display-1">🍕 La Mia Pizzeria</h1>
+        <a th:href="@{/pizza}" class="btn btn-primary btn-lg mt-4">Vai al Menu</a>
+    </div>
+</div>
+</body>
+</html>
