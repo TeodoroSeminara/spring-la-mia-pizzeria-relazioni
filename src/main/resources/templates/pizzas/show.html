@@ -24,14 +24,29 @@
                             Torna alle Pizze
                         </a>
                         <div class="d-flex gap-2">
+                            <a th:href="@{/pizza/edit/{id}(id=*{id})}" class="btn btn-success"><i
+                                    class="fa-solid fa-file-pen"></i></a>
                             <a th:href="@{/pizza/{id}/offer(id=${pizza.id})}" class="btn btn-success">
                                 Aggiungi offerta
                             </a>
-
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="card mb-3 mt-3">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Ingredienti</h5>
+
+            <ul class="table" th:if="*{ingredients.size() > 0}">
+                <li th:each="ingredient : *{ingredients}" th:text="${ingredient.name}"></li>
+
+            </ul>
+
+            <h6 class="text-muted" th:unless="*{ingredients.size() > 0}">
+                Non ci sono ingredienti in questa pizza
+            </h6>
         </div>
     </div>
     <div class="card">

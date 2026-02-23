@@ -3,9 +3,9 @@ package org.lessons.java.springlamiapizzeriacrud.controller;
 import jakarta.validation.Valid;
 import org.lessons.java.springlamiapizzeriacrud.model.Pizza;
 import org.lessons.java.springlamiapizzeriacrud.model.SpecialOffer;
+import org.lessons.java.springlamiapizzeriacrud.repository.IngredientRepository;
 import org.lessons.java.springlamiapizzeriacrud.repository.OfferRepository;
 import org.lessons.java.springlamiapizzeriacrud.repository.PizzaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -16,16 +16,18 @@ import java.util.List;
 @Controller
 @RequestMapping("/pizza")
 public class PizzaController {
+    private final PizzaRepository pizzaRepository;
+    private final OfferRepository offerRepository;
+    private final IngredientRepository ingredientRepository;
 
-    @Autowired
-    private PizzaRepository pizzaRepository;
-
-    @Autowired
-    private OfferRepository offerRepository;
+    public PizzaController(PizzaRepository pizzaRepository, OfferRepository offerRepository, IngredientRepository ingredientRepository) {
+        this.pizzaRepository = pizzaRepository;
+        this.offerRepository = offerRepository;
+        this.ingredientRepository = ingredientRepository;
+    }
 
     @GetMapping
     public String index(Model model) {
-
         List<Pizza> pizzas = pizzaRepository.findAll();
         model.addAttribute("pizze", pizzas);
         return "pizzas/index";
@@ -48,13 +50,15 @@ public class PizzaController {
     @GetMapping("/create")
     public String createPizza(Model model) {
         model.addAttribute("pizza", new Pizza());
-        return "pizzas/create";
+        model.addAttribute("ingredients", ingredientRepository.findAll());
+        return "pizzas/create-or-edit";
     }
 
     @PostMapping("/create")
     public String storePizza(@Valid @ModelAttribute("pizza") Pizza pizzaForm, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            return "pizzas/create";
+            model.addAttribute("ingredients", ingredientRepository.findAll());
+            return "pizzas/create-or-edit";
         }
         pizzaRepository.save(pizzaForm);
         return "redirect:/pizza";
@@ -63,14 +67,19 @@ public class PizzaController {
     @GetMapping("/edit/{id}")
     public String editPizza(@PathVariable Integer id, Model model) {
         model.addAttribute("pizza", pizzaRepository.findById(id).get());
-        return "pizzas/create";
+        model.addAttribute("edit", true);
+        model.addAttribute("ingredients", ingredientRepository.findAll());
+        return "pizzas/create-or-edit";
     }
 
     @PostMapping("/edit/{id}")
-    public String updatePizza(@Valid @ModelAttribute("pizza") Pizza pizzaForm, BindingResult bindingResult, Model model) {
+    public String updatePizza(@PathVariable Integer id, @Valid @ModelAttribute("pizza") Pizza pizzaForm, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            return "pizzas/create";
+            model.addAttribute("edit", true);
+            model.addAttribute("ingredients", ingredientRepository.findAll());
+            return "pizzas/create-or-edit";
         }
+
         pizzaRepository.save(pizzaForm);
         return "redirect:/pizza";
     }

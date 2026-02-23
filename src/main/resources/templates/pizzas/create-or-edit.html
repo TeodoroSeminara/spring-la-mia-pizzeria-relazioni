@@ -13,7 +13,8 @@
         <!--                <li th:each="error: ${#fields.allErrors()}" th:text="${error}"></li>-->
         <!--            </ul>-->
         <!--        </div>-->
-        <form th:action="@{/pizza/create}" th:object="${pizza}" method="post">
+        <form th:action="${edit} ? @{/pizza/edit/{id}(id=${pizza.id})} : @{/pizza/create}" th:object="${pizza}"
+              method="post">
             <div class="mb-3">
                 <label for="name" class="form-label">Nome pizza:</label>
                 <input type="text" class="form-control" id="name" th:field="*{name}" th:errorClass="is-invalid">
@@ -21,6 +22,14 @@
                     <ul>
                         <li th:each="error : ${#fields.errors('name')}" th:text="${error}"/>
                     </ul>
+                </div>
+            </div>
+            <div class="mb-3">
+                <div class="form-check" th:each="ingredient : ${ingredients}">
+                    <input type="checkbox" th:id="|ingredient-${ingredient.id}|" th:field="*{ingredients}"
+                           th:value="${ingredient.id}">
+                    <label th:for="|ingredient-${ingredient.id}|" class="form-check-label"
+                           th:text="${ingredient.name}"></label>
                 </div>
             </div>
             <div class="mb-3">
@@ -52,7 +61,8 @@
                     </ul>
                 </div>
             </div>
-            <input type="submit" class="btn btn-primary mt-3" value="Aggiungi">
+            <input th:if="${edit}" type="submit" class="btn btn-primary mt-3" value="Salva modifiche">
+            <input th:unless="${edit}" type="submit" class="btn btn-primary mt-3" value="Aggiungi">
             <input type="reset" class="btn btn-warning mt-3" value="Resetta">
             <a th:href="@{/pizza}" class="btn btn-secondary mt-3">Torna al catalogo</a>
         </form>

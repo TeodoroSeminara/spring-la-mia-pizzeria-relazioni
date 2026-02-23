@@ -1,0 +1,32 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: headTags}"></th:block>
+    <title>Nuovo ingrediente</title>
+</head>
+<body>
+<th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div style="width: 100%; max-width: 600px;">
+        <form th:object="${ingredient}"
+              th:action="${edit} ? @{/ingredient/edit/{id}(id=${ingredient.id})} : @{/ingredient/create}" method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">Ingrediente:</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}" th:errorClass="is-invalid">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}">
+                    <ul>
+                        <li th:each="error : ${#fields.errors('name')}" th:text="${error}"/>
+                    </ul>
+                </div>
+            </div>
+
+            <input th:if="${edit}" type="submit" class="btn btn-primary mt-3" value="Salva modifiche">
+            <input th:unless="${edit}" type="submit" class="btn btn-primary mt-3" value="Aggiungi ingrediente">
+            <input type="reset" class="btn btn-warning mt-3" value="Resetta">
+            <a th:href="@{/pizza}" class="btn btn-secondary mt-3">Torna al catalogo</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
